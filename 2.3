@@ -1,0 +1,192 @@
+// Point.h
+#pragma once
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Point
+{
+private:
+    // координати точки
+    double x;
+    double y;
+
+public:
+    // методи доступу (get)
+    double GetX() const { return x; }
+    double GetY() const { return y; }
+
+    // методи встановлення значень (set)
+    void SetX(double value);
+    void SetY(double value);
+
+    // конструктори
+    Point();                    // конструктор без параметрів
+    Point(double, double);      // конструктор ініціалізації
+    Point(const Point&);        // конструктор копіювання
+
+    // перетворення до рядка
+    operator string() const;
+
+    // перевантаження операторів інкременту та декременту
+    Point& operator ++();      // префіксний ++
+    Point& operator --();      // префіксний --
+    Point operator ++(int);    // постфіксний ++
+    Point operator --(int);    // постфіксний --
+
+    // визначення відстані між точками
+    double Distance(const Point& p) const;
+
+    // операції вводу та виводу
+    friend ostream& operator <<(ostream&, const Point&);
+    friend istream& operator >>(istream&, Point&);
+};
+//Point.cpp
+#include "Point.h"
+#include <iostream>
+#include <sstream>
+#include <cmath>
+
+using namespace std;
+
+// встановлення координати X
+void Point::SetX(double value)
+{
+    x = value;
+}
+
+// встановлення координати Y
+void Point::SetY(double value)
+{
+    y = value;
+}
+
+// конструктор без параметрів
+Point::Point()
+{
+    x = 0;
+    y = 0;
+}
+
+// конструктор ініціалізації
+Point::Point(double a, double b)
+{
+    x = a;
+    y = b;
+}
+
+// конструктор копіювання
+Point::Point(const Point& p)
+{
+    x = p.x;
+    y = p.y;
+}
+
+// перетворення об'єкта у рядок
+Point::operator string() const
+{
+    stringstream sout;
+    sout << "(" << x << ", " << y << ")";
+    return sout.str();
+}
+
+// префіксний інкремент (++p)
+// збільшує координату X
+Point& Point::operator ++()
+{
+    x++;
+    return *this;
+}
+
+// префіксний декремент (--p)
+// зменшує координату X
+Point& Point::operator --()
+{
+    x--;
+    return *this;
+}
+
+// постфіксний інкремент (p++)
+// збільшує координату Y
+Point Point::operator ++(int)
+{
+    Point tmp = *this;
+    y++;
+    return tmp;
+}
+
+// постфіксний декремент (p--)
+// зменшує координату Y
+Point Point::operator --(int)
+{
+    Point tmp = *this;
+    y--;
+    return tmp;
+}
+
+// обчислення відстані між двома точками
+double Point::Distance(const Point& p) const
+{
+    return sqrt(pow(x - p.x, 2) + pow(y - p.y, 2));
+}
+
+// операція виводу точки
+ostream& operator <<(ostream& out, const Point& p)
+{
+    out << string(p) << endl;
+    return out;
+}
+
+// операція вводу точки
+istream& operator >>(istream& in, Point& p)
+{
+    double x, y;
+
+    cout << "x = ";
+    in >> x;
+
+    cout << "y = ";
+    in >> y;
+
+    p.SetX(x);
+    p.SetY(y);
+
+    return in;
+}
+//main.cpp
+#include "Point.h"
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    // створення об'єктів різними конструкторами
+    Point p1;          // конструктор без параметрів
+    Point p2(3, 4);    // конструктор ініціалізації
+
+    cout << "Point p1:" << endl;
+    cin >> p1;         // введення координат точки
+    cout << p1 << endl;
+
+    cout << "Point p2: " << p2 << endl;
+
+    // демонстрація роботи префіксного інкременту
+    cout << "Move p1 by X (+1)" << endl;
+    ++p1;
+    cout << p1 << endl;
+
+    // демонстрація роботи постфіксного інкременту
+    cout << "Move p1 by Y (+1)" << endl;
+    p1++;
+    cout << p1 << endl;
+
+    // обчислення відстані між точками
+    cout << "Distance between p1 and p2: ";
+    cout << p1.Distance(p2) << endl;
+
+    cin.get();
+    cin.get();
+    return 0;
+}
